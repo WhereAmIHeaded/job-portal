@@ -1,0 +1,42 @@
+2026-11-16T17:22:19.070-05:00  INFO 88476 --- [jobportal] [restartedMain] c.e.jobportal.JobportalApplication       : Starting JobportalApplication using Java 21.0.12.1 with PID 88476 (/Users/weng/dashen/Code/Projects/jobportal/target/classes started by weng in /Users/weng/dashen/Code/Projects/jobportal)
+2026-11-16T17:22:19.070-05:00  INFO 88476 --- [jobportal] [restartedMain] c.e.jobportal.JobportalApplication       : No active profile set, falling back to 1 default profile: "default"
+2026-11-16T17:22:19.074-05:00  INFO 88476 --- [jobportal] [restartedMain] .s.b.d.c.l.DockerComposeLifecycleManager : Using Docker Compose file /Users/weng/dashen/Code/Projects/jobportal/compose.yaml
+2026-11-16T17:22:19.609-05:00  INFO 88476 --- [jobportal] [restartedMain] .s.b.d.c.l.DockerComposeLifecycleManager : There are already Docker Compose services running, skipping startup
+2026-11-16T17:22:19.771-05:00  INFO 88476 --- [jobportal] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-16T17:22:19.781-05:00  INFO 88476 --- [jobportal] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 9 ms. Found 4 JPA repository interfaces.
+2026-11-16T17:22:19.874-05:00  INFO 88476 --- [jobportal] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-11-16T17:22:19.875-05:00  INFO 88476 --- [jobportal] [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-16T17:22:19.875-05:00  INFO 88476 --- [jobportal] [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-16T17:22:19.882-05:00  INFO 88476 --- [jobportal] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 273 ms
+2026-11-16T17:22:19.913-05:00  INFO 88476 --- [jobportal] [restartedMain] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-16T17:22:19.931-05:00  INFO 88476 --- [jobportal] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-16T17:22:19.932-05:00  INFO 88476 --- [jobportal] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-16T17:22:19.946-05:00  INFO 88476 --- [jobportal] [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3b951f5a
+2026-11-16T17:22:19.946-05:00  INFO 88476 --- [jobportal] [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-16T17:22:19.948-05:00  INFO 88476 --- [jobportal] [restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://127.0.0.1:3306/jobportal]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 26.7
+	Default catalog/schema: jobportal/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-16T17:22:20.048-05:00  INFO 88476 --- [jobportal] [restartedMain] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-16T17:22:20.093-05:00  INFO 88476 --- [jobportal] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-16T17:22:20.180-05:00  WARN 88476 --- [jobportal] [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-16T17:22:20.201-05:00  INFO 88476 --- [jobportal] [restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name jobPortalUsernamePwdAuthenticationProvider
+2026-11-16T17:22:20.338-05:00  INFO 88476 --- [jobportal] [restartedMain] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-11-16T17:22:20.340-05:00  INFO 88476 --- [jobportal] [restartedMain] c.e.jobportal.JobportalApplication       : Started JobportalApplication in 1.297 seconds (process running for 1477.359)
+2026-11-16T17:22:20.341-05:00  WARN 88476 --- [jobportal] [restartedMain] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-11-16T17:22:20.341-05:00  WARN 88476 --- [jobportal] [restartedMain] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-11-16T17:22:20.342-05:00  INFO 88476 --- [jobportal] [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2026-11-16T17:23:04.072-05:00  INFO 88476 --- [jobportal] [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-11-16T17:23:04.073-05:00  INFO 88476 --- [jobportal] [Thread-21] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-16T17:23:04.076-05:00  INFO 88476 --- [jobportal] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-11-16T17:23:04.079-05:00  INFO 88476 --- [jobportal] [Thread-21] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-16T17:23:04.079-05:00  INFO 88476 --- [jobportal] [Thread-21] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-11-16T17:23:04.084-05:00  INFO 88476 --- [jobportal] [Thread-21] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
