@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Job Portal is a Spring Boot project for browsing companies and job listings, submitting contact requests, and practicing database-backed authentication. Development began in summer 2026 alongside an Eazy Bytes Spring Boot course.
+Job Portal is a Spring Boot project for browsing companies and job listings, submitting contact requests, and practicing database-backed authentication. The project was developed alongside an Eazy Bytes Spring Boot course.
 
 **Stack:** Java 21, Spring Boot, Spring MVC, Spring Security, Spring Data JPA, MySQL, Docker Compose. The [React frontend](https://github.com/WhereAmIHeaded/job-portal-ui) is maintained separately.
 
