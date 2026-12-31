@@ -1,108 +1,50 @@
-# Job Portal Backend
+# Job Portal
 
-A Java / Spring Boot backend for a job portal, developed while following an Eazy Bytes Spring Boot course. The project focuses on REST APIs, relational data modeling, validation, and Spring Security.
+## Project Overview
 
-**Status:** actively in development. Company listings and contact submissions are implemented; authentication is being completed. Section 12 (database authentication and CSRF protection) is planned for completion during the week of November 2, 2026.
+Job Portal is a Spring Boot project for browsing companies and job listings, submitting contact requests, and practicing database-backed authentication. The project was developed alongside an Eazy Bytes Spring Boot course.
 
-## Tech stack
+**Stack:** Java 21, Spring Boot, Spring MVC, Spring Security, Spring Data JPA, MySQL, Docker Compose. The [React frontend](https://github.com/WhereAmIHeaded/job-portal-ui) is maintained separately.
 
-- Java 21, Spring Boot 4.0.8, Spring MVC
-- Spring Data JPA / Hibernate, MySQL
-- Spring Security, BCrypt, JJWT
-- Jakarta Bean Validation, Springdoc OpenAPI
-- Maven Wrapper, Docker Compose
+## Core Features
 
-This repository contains the backend. The frontend is maintained separately.
+- Browse companies and their associated job listings through a versioned REST API.
+- Validate contact requests and persist them in MySQL.
+- Register and sign in through account endpoints that use BCrypt password hashing and issue a JWT after authentication.
 
-## Current functionality
+## System Architecture
 
-- **Company listings:** retrieve companies with their associated jobs, mapped from JPA entities into response DTOs.
-- **Contact submissions:** validate submitted fields and persist contact requests in MySQL.
-- **API structure:** controller–service–repository layers, centralized exception handling, and media-type API versioning.
-- **Security groundwork:** JWT generation and a token-validation filter, BCrypt password encoding, and public/authenticated route configuration.
+~~~text
+React client → Spring Security → Spring MVC controllers → Services → JPA → MySQL
+~~~
 
-### Authentication status
+Response DTOs separate the API contract from database entities. The company response includes its associated jobs.
 
-The current main branch includes a login controller and JWT infrastructure, but its AuthenticationManager has no authentication provider configured yet. Login is therefore **not ready for end-to-end use**.
+## Development Milestones
 
-User/role entities and repositories are present. Database-backed login, registration, duplicate-user checks, compromised-password checks, and CSRF protection are the next course milestones. CSRF is currently disabled in the security configuration.
-
-## Architecture
-
-
-```text
-HTTP request
-    -> Spring Security filter chain
-    -> Controller
-    -> Service
-    -> Spring Data JPA repository
-    -> MySQL
-```
-
-DTOs separate API responses from persistence entities. The company response includes associated job data through the company–job relationship.
-
-## Run locally
-
-### Prerequisites
-
-- JDK 21
-- Docker with Docker Compose
-- An available MySQL port (default: 3306)
-
-### 1. Clone the repository
-
-
-```bash
-git clone https://github.com/WhereAmIHeaded/job-portal.git
-cd job-portal
-```
-
-### 2. Configure the database and JWT secret
-
-The checked-in compose.yaml uses an author-specific host path for MySQL storage. Change that bind-mount path to a local directory on your machine before starting the application.
-
-Set MYSQL_ROOT_PASSWORD and DATABASE_PASSWORD to matching local database passwords, and set JWT_SECRET to a random secret at least 32 bytes long. Pass these variables to the terminal or IDE process launching Spring Boot. A root-level .env file used by Docker Compose does not automatically inject variables into a separately launched Java process.
-
-| Variable | Purpose / default |
+| Milestone | Scope |
 | --- | --- |
-| MYSQL_ROOT_PASSWORD | Required by the MySQL Compose service |
-| DATABASE_HOST | Database host; defaults to localhost |
-| DATABASE_PORT | Database port; defaults to 3306 |
-| DATABASE_NAME | Database name; defaults to jobportal |
-| DATABASE_USERNAME | Database user; defaults to root |
-| DATABASE_PASSWORD | Password used by the application; must match the database user |
-| JWT_SECRET | Signing key used by the JWT utility |
+| P0 — Listings and contact APIs | Company and job data, contact persistence, and request validation |
+| P1 — Account security | Registration and login endpoints, an authentication provider, JWT validation, and CSRF configuration |
+| P2 — Verification and expansion | Verify the login flow with the separate frontend and expand job posting and application workflows |
 
-### 3. Start the application
+## Engineering Highlights
 
-Run ./mvnw spring-boot:run from the repository root. On Windows, use mvnw.cmd spring-boot:run. Spring Boot's Docker Compose integration is configured to start and stop the database service with the application.
+- **API design:** Versioned endpoints, DTO mapping, and centralized error handling.
+- **Security:** Public and authenticated routes, BCrypt, a JWT validation filter, and cookie-backed CSRF protection configured in Spring Security.
+- **Persistence:** JPA relationships for company and job data, with MySQL storage for contact requests.
 
-The default application address is http://localhost:8080. Database schema and sample-data scripts are provided under src/main/resources/sql/; they are not configured for automatic import. Review them before loading sample data into a local database.
+## Testing & Reliability
 
-## API examples
+Run `./mvnw test` with the required local configuration. For a manual smoke check, browse listings, submit a contact request, and verify registration, login, and access to a protected route.
 
-Endpoints are prefixed with /api. Version 1.0 is the default; it can also be requested explicitly with the Accept header: application/vnd.eazyapp+json;v=1.0.
+## Limitations
 
-| Method | Endpoint | Status |
-| --- | --- | --- |
-| GET | /api/companies/public | Company listings with associated jobs |
-| POST | /api/contacts/public | Validated contact submission |
-| POST | /api/auth/login/public | Login/JWT flow under development |
+The backend includes the account endpoints and security configuration. The complete frontend-to-backend login flow still needs end-to-end verification.
 
-Contact request fields: email, message (5–500 characters), name (5–30), subject (5–150), and userType. Accepted userType values are Job Seeker, Employer, and Other.
+## Getting Started
 
-## Next milestone: Section 12
-
-Planned for the week of November 2, 2026:
-
-- [ ] Complete user registration with database persistence.
-- [ ] Prevent duplicate users with derived repository queries.
-- [ ] Add compromised-password checks.
-- [ ] Configure database authentication and an authentication provider.
-- [ ] Complete the CSRF protection exercises and integration.
-
-These items describe planned work, not completed features. Later job-posting, application, and profile workflows will be documented as they are implemented.
-
-## Learning context
-
-This is a course-based project used to practice Java backend development. The repository is evolving alongside the course; it is not presented as a production deployment. Course examples are adapted and explored as part of that learning process.
+1. Install JDK 21 and Docker with Docker Compose. If using the bundled MySQL service, update the host volume path in `compose.yaml` for your machine and make sure port `3306` is available.
+2. Set `MYSQL_ROOT_PASSWORD`, `DATABASE_PASSWORD`, and a private random `JWT_SECRET` of at least 32 bytes in the environment that launches the app. Use matching database passwords for the default root setup. Keep credentials out of Git.
+3. Run `./mvnw spring-boot:run` from the repository root. The backend defaults to port `8080`. Review schema and sample data in `src/main/resources/sql/` before loading them. They are not imported automatically.
+4. Follow the [frontend setup](https://github.com/WhereAmIHeaded/job-portal-ui#run-locally). Use `http://localhost:5173` as the local frontend origin allowed by the backend.
